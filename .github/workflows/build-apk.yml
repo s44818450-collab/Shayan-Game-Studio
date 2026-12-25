@@ -1,0 +1,42 @@
+
+name: ساخت APK شایان گیم استودیو
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: دریافت فایل‌های مخزن
+        uses: actions/checkout@v4
+
+      - name: آماده‌سازی جاوا
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: آماده‌سازی اندروید
+        uses: android-actions/setup-android@v3
+
+      - name: نصب ابزار ساخت Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: استخراج پروژه
+        run: |
+          unzip -q Shayan_Game_Studio_Updated.zip -d project
+
+      - name: ساخت APK
+        run: |
+          gradle -p project assembleDebug
+
+      - name: دریافت APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shayan-Game-Studio-APK
+          path: project/android/app/build/outputs/apk/debug/*.apk
+          
