@@ -1,4 +1,3 @@
-
 name: ساخت APK شایان گیم استودیو
 
 on:
@@ -7,7 +6,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
 
@@ -34,7 +32,7 @@ jobs:
 
       - name: استخراج پروژه
         run: |
-          unzip -q Shayan_Game_Studio_Updated.zip -d project
+          unzip -q build-apk.yml -d project
 
       - name: ساخت APK
         run: |
@@ -45,4 +43,3 @@ jobs:
         with:
           name: Shayan-Game-Studio-APK
           path: project/android/app/build/outputs/apk/debug/*.apk
-          
