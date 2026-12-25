@@ -32,7 +32,7 @@ jobs:
 
       - name: استخراج پروژه
         run: |
-          unzip -q build-apk.yml -d project
+          unzip -q build-apk.yml.zip -d project
 
       - name: ساخت APK
         run: |
